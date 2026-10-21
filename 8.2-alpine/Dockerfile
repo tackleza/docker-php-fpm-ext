@@ -1,4 +1,4 @@
-FROM php:8.2-fpm-alpine3.21
+FROM php:8.2-fpm-alpine
 
 # 1. Install Extension Installer Script
 COPY --from=mlocati/php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
@@ -13,6 +13,13 @@ RUN apk update && apk add --no-cache \
     zip
 
 # 3. Install ALL PHP Extensions
+RUN set -eux; \
+    curl -fsSL https://github.com/mongodb/mongo-php-driver/releases/download/2.5.5/mongodb-2.5.5.tgz -o /tmp/mongodb.tgz; \
+    mkdir /tmp/mongodb-src; \
+    tar -xzf /tmp/mongodb.tgz -C /tmp/mongodb-src --strip-components=1 mongodb-2.5.5; \
+    tar -xOf /tmp/mongodb.tgz package.xml > /tmp/mongodb-src/package.xml; \
+    git clone --quiet --recursive --depth 1 --branch 6.3.0 https://github.com/phpredis/phpredis.git /tmp/redis-src
+
 RUN install-php-extensions \
     bcmath \
     bz2 \
@@ -21,15 +28,15 @@ RUN install-php-extensions \
     gd \
     gettext \
     gmp \
-    imagick \
+    Imagick/imagick@3.8.1 \
     imap \
     intl \
-    mongodb \
+    /tmp/mongodb-src \
     mysqli \
     opcache \
     pcntl \
     pdo_mysql \
-    redis \
+    /tmp/redis-src \
     shmop \
     soap \
     sockets \
@@ -38,7 +45,8 @@ RUN install-php-extensions \
     sysvshm \
     tidy \
     xsl \
-    zip
+    zip \
+ && rm -rf /tmp/mongodb.tgz /tmp/mongodb-src /tmp/redis-src
 
 # 4. Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

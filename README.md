@@ -23,7 +23,20 @@ For a standalone PHP + Apache server, use **[tackleza/php-apache-ext](https://hu
 | `8.5-alpine` | PHP 8.5 | Alpine Linux |
 | `latest` | PHP 8.5 | Alpine Linux |
 
-> PHP 8.6 / 9.0 are not yet available. PHP 8.1 has been dropped (EOL).
+> PHP 8.6 is a release candidate and is not intended for production. PHP 8.1 has been dropped (EOL).
+
+## October 2026 PHP security update
+
+The supported tags (`8.2-alpine`, `8.3-alpine`, `8.4-alpine`, `8.5-alpine`, and `latest`) are rebuilt from official PHP images containing the fixes for [CVE-2026-109618 and CVE-2026-109619](https://www.php.net/archive/2026.php). The release build checks the PHP version, installed extensions, and PHP-FPM configuration before publication.
+
+| Tag | Fixed PHP version |
+|-----|-------------------|
+| `8.2-alpine` | 8.2.35 |
+| `8.3-alpine` | 8.3.36 |
+| `8.4-alpine` | 8.4.27 |
+| `8.5-alpine`, `latest` | 8.5.12 |
+
+Pull the updated tag and recreate your containers to use the fixed runtime. Existing running containers do not update automatically. You can check a pulled image with `docker run --rm --entrypoint php tackleza/php-fpm-ext:8.5-alpine -r 'echo PHP_VERSION, PHP_EOL;'`.
 
 ## Installed Extensions
 
@@ -39,7 +52,7 @@ For a standalone PHP + Apache server, use **[tackleza/php-apache-ext](https://hu
 | `imagick` | ImageMagick integration |
 | `imap` | IMAP email protocol support |
 | `intl` | Internationalization (ICU) |
-| `mongod` | MongoDB driver |
+| `mongodb` | MongoDB driver |
 | `mysqli` | MySQL Improved extension |
 | `opcache` | PHP bytecode cache |
 | `pcntl` | Process control |

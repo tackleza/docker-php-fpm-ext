@@ -1,7 +1,12 @@
 #!/bin/bash
+set -euo pipefail
 
-bash -c "cd 8.2-alpine; bash build.sh; bash push.sh"
-bash -c "cd 8.3-alpine; bash build.sh; bash push.sh"
-bash -c "cd 8.4-alpine; bash build.sh; bash push.sh"
-bash -c "cd 8.5-alpine; bash build.sh; bash push.sh"
-bash -c "cd latest; bash build.sh; bash push.sh"
+versions=(8.2-alpine 8.3-alpine 8.4-alpine 8.5-alpine latest)
+
+for version in "${versions[@]}"; do
+    (cd "$version" && bash -e build.sh)
+done
+
+for version in "${versions[@]}"; do
+    (cd "$version" && bash -e push.sh)
+done

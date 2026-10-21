@@ -38,6 +38,12 @@ The supported tags (`8.2-alpine`, `8.3-alpine`, `8.4-alpine`, `8.5-alpine`, and 
 
 Pull the updated tag and recreate your containers to use the fixed runtime. Existing running containers do not update automatically. You can check a pulled image with `docker run --rm --entrypoint php tackleza/php-fpm-ext:8.5-alpine -r 'echo PHP_VERSION, PHP_EOL;'`.
 
+## Extension installation
+
+Supported images install external extensions with [PHP PIE](https://github.com/php/pie), pinned to version 1.5.2. Imagick 3.8.1, MongoDB 2.5.5, and Redis 6.3.0 come from version-pinned packages on [Packagist](https://packagist.org/extensions). PHP 8.4 and 8.5 also install the maintained IMAP package `sirlouen/imap` 1.1.2 through PIE; PHP 8.2 and 8.3 use their bundled IMAP extension. Other bundled extensions continue to use `install-php-extensions`.
+
+Extension versions are intentionally pinned for repeatable builds. A PIE release or package update requires a new image build and validation; existing containers must be recreated after pulling an updated tag.
+
 ## Installed Extensions
 
 | Extension | Description |

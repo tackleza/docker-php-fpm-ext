@@ -40,7 +40,7 @@ Pull the updated tag and recreate your containers to use the fixed runtime. Exis
 
 ## Extension installation
 
-Supported images install external extensions with [PHP PIE](https://github.com/php/pie), pinned to version 1.5.2. Imagick 3.8.1 and Redis 6.3.0 come from version-pinned packages on [Packagist](https://packagist.org/extensions). MongoDB 2.5.5 is built from its publisher archive on PECL, verified against a pinned SHA-256 checksum before installation, avoiding PIE’s GitHub release download authentication path. PHP 8.4 and 8.5 also install the maintained IMAP package `sirlouen/imap` 1.1.2 through PIE; PHP 8.2 and 8.3 use their bundled IMAP extension. Other bundled extensions continue to use `install-php-extensions`.
+Supported images install external extensions with [PHP PIE](https://github.com/php/pie), pinned to version 1.5.2. Imagick 3.8.1 and Redis 6.3.0 come from version-pinned packages on [Packagist](https://packagist.org/extensions). MongoDB 2.5.9 is built from its publisher archive on PECL, verified against a pinned SHA-256 checksum before installation, avoiding PIE’s GitHub release download authentication path. PHP 8.4 and 8.5 also install the maintained IMAP package `sirlouen/imap` 1.1.2 through PIE; PHP 8.2 and 8.3 use their bundled IMAP extension. Other bundled extensions continue to use `install-php-extensions`.
 
 Extension versions are intentionally pinned for repeatable builds. A PIE release or package update requires a new image build and validation; existing containers must be recreated after pulling an updated tag.
 
@@ -186,3 +186,9 @@ IMAGE_REPOSITORY=php-fpm-ext-local bash build-all.sh --build-only
 ```
 
 Run `php --ri mongodb`, `php --ri redis`, `php --ri imagick`, and `php-fpm -t` with the corresponding `--entrypoint` in each built image. The default `bash build-all.sh` still builds all variants before pushing. CI records base digests only after this build and publication succeeds.
+
+## MongoDB security updates
+
+The maintained tags pin MongoDB 2.5.9, including the fixes for [CVE-2026-129928](https://github.com/mongodb/mongo-php-driver/releases/tag/2.5.8) and [CVE-2026-135133](https://github.com/mongodb/mongo-php-driver/releases/tag/2.5.9).
+
+A scheduled base-image rebuild keeps the extension pin. A dependency refresh requires updating the MongoDB version and matching archive checksum in each maintained Dockerfile, plus the expected smoke-test version. Source pushes and manual workflow runs force a build even when base digests are unchanged; the workflow records base digests only after successful verification and publication.

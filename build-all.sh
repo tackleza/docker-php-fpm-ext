@@ -19,13 +19,18 @@ done
 
 for version in "${versions[@]}"; do
     image="${IMAGE_REPOSITORY:-tackleza/php-fpm-ext}:$version"
-    for extension in mongodb redis imagick; do
+    for extension in mongodb redis imagick imap; do
         docker run --rm --entrypoint php "$image" --ri "$extension"
     done
     docker run --rm --entrypoint php "$image" -r '
-        foreach (["mongodb" => "2.5.5", "redis" => "6.3.0", "imagick" => "3.8.1"] as $name => $version) {
+        foreach (["mongodb" => "2.5.9", "redis" => "6.3.0", "imagick" => "3.8.1"] as $name => $version) {
             if (phpversion($name) !== $version) { exit(1); }
         }
+        $document = ["_id" => new MongoDB\BSON\ObjectId("000000000000000000000001"), "message" => "driver smoke"];
+        $decoded = MongoDB\BSON\Document::fromPHP($document)->toPHP(["root" => "array"]);
+        if ((string) $decoded["_id"] !== (string) $document["_id"] || $decoded["message"] !== $document["message"]) { exit(1); }
+        new MongoDB\Driver\Manager("mongodb://127.0.0.1:1", ["serverSelectionTimeoutMS" => 10]);
+        echo "MongoDB BSON round-trip and driver initialization passed", PHP_EOL;
     '
     docker run --rm --entrypoint php-fpm "$image" -t
 done

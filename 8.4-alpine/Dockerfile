@@ -42,12 +42,12 @@ RUN set -eux; \
     apk add --no-cache imagemagick c-client; \
     apk add --no-cache --virtual .pie-build-deps $PHPIZE_DEPS libtool imagemagick-dev imap-dev krb5-dev openssl-dev; \
     pie install --no-cache imagick/imagick:3.8.1; \
-    curl -fsSL --retry 3 https://pecl.php.net/get/mongodb-2.5.5.tgz -o /tmp/mongodb.tgz; \
-    echo "0eaf84ff709f73183d80597f31ff02937f6aefde01eb895a0aa19334a290cec0  /tmp/mongodb.tgz" | sha256sum -c -; \
+    curl -fsSL --retry 3 https://pecl.php.net/get/mongodb-2.5.9.tgz -o /tmp/mongodb.tgz; \
+    echo "9ecf4f6005e1adbb0e5c59c55ff2e9c8347983060aac472043ee3b8570e816f3  /tmp/mongodb.tgz" | sha256sum -c -; \
     mkdir /tmp/mongodb-source; \
     tar -xzf /tmp/mongodb.tgz -C /tmp/mongodb-source; \
-    mv /tmp/mongodb-source/package.xml /tmp/mongodb-source/mongodb-2.5.5/package.xml; \
-    install-php-extensions /tmp/mongodb-source/mongodb-2.5.5; \
+    mv /tmp/mongodb-source/package.xml /tmp/mongodb-source/mongodb-2.5.9/package.xml; \
+    install-php-extensions /tmp/mongodb-source/mongodb-2.5.9; \
     rm -rf /tmp/mongodb.tgz /tmp/mongodb-source; \
     pie install --no-cache phpredis/phpredis:6.3.0; \
     pie install --no-cache sirlouen/imap:1.1.2; \
